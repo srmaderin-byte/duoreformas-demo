@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Duo Reformas Alicante · Demo Asistente de Presupuestos y Calificación 24/7</title>
+  <meta name="description" content="Demo interactiva a medida para Duo Reformas (Alicante). Simulador de WhatsApp 24/7, Ficha de Lead Calificado en tiempo real y propuesta transparente." />
+  <link rel="canonical" href="https://srmaderin-byte.github.io/duoreformas-demo/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://srmaderin-byte.github.io/duoreformas-demo/" />
+  <meta property="og:title" content="Duo Reformas Alicante · Demo Asistente WhatsApp 24/7" />
+  <meta property="og:description" content="Prueba interactiva preparada por Carlos Velásquez: califica m², barrio y presupuesto en Alicante 24/7 y entrega la ficha lista al encargado." />
+  <meta property="og:image" content="https://srmaderin-byte.github.io/duoreformas-demo/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Duo Reformas Alicante · Demo Asistente WhatsApp 24/7" />
+  <meta name="twitter:description" content="Simulador interactivo de presupuestos 24/7 + guía clara de montaje y mantenimiento." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-stone: #F6F5F2;
+      --bg-surface: #FFFFFF;
+      --bg-graphite: #141619;
+      --bg-graphite-soft: #1D2025;
+      --border-stone: #E2DFD7;
+      --border-dark: #2B3038;
+      --text-primary: #141619;
+      --text-secondary: #4B515B;
+      --text-muted: #6E7582;
+      --text-on-dark: #F6F5F2;
+      --text-on-dark-muted: #9CA3AF;
+      --accent-amber: #D97706;
+      --accent-amber-hover: #B45309;
+      --accent-amber-soft: rgba(217, 119, 6, 0.12);
+      --wa-bg: #EFEAE2;
+      --wa-in: #FFFFFF;
+      --wa-out: #D9FDD3;
+      --wa-header: #141619;
+      --ok-green: #15803D;
+      --ok-green-soft: rgba(21, 128, 61, 0.1);
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --shadow-card: 0 1px 2px rgba(20, 22, 25, 0.05), 0 8px 24px rgba(20, 22, 25, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-stone);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Architectural Bar */
+    .topbar {
+      background-color: var(--bg-graphite);
+      color: var(--text-on-dark);
+      border-bottom: 1px solid var(--border-dark);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--accent-amber);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--accent-amber);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-on-dark-muted);
+    }
+
+    .topbar-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-pill {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-on-dark-muted);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      color: var(--text-on-dark);
+      border-color: var(--border-dark);
+      background: var(--bg-graphite-soft);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-on-dark);
+      background: var(--bg-graphite-soft);
+      border: 1px solid var(--border-dark);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22C55E;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.2);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 36px 0 28px;
+      border-bottom: 1px solid var(--border-stone);
+      background:
+        linear-gradient(to right, rgba(20, 22, 25, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 22, 25, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4.2vw, 40px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      max-width: 820px;
+    }
+
+    .hero-lead {
+      margin: 0 0 20px;
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 720px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .metric-chip {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .metric-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Main Workspace: Module 1 + Module 2 */
+    .section {
+      padding: 32px 0;
+    }
+
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      margin: 0 0 6px;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 700px;
+    }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* Module 1: WhatsApp Simulator */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .card-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-stone);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #FAF9F6;
+    }
+
+    .card-head-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .scenario-bar {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-stone);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scenario-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    .scenario-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .scenario-btn {
+      appearance: none;
+      border: 1px solid var(--border-stone);
+      background: var(--bg-stone);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+
+    .scenario-btn:hover {
+      border-color: var(--accent-amber);
+      background: var(--accent-amber-soft);
+    }
+
+    .scenario-btn.active {
+      background: var(--bg-graphite);
+      color: var(--text-on-dark);
+      border-color: var(--bg-graphite);
+    }
+
+    .wa-shell {
+      display: flex;
+      flex-direction: column;
+      height: 500px;
+      background: var(--wa-bg);
+    }
+
+    .wa-header {
+      background: var(--wa-header);
+      color: var(--text-on-dark);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .wa-contact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wa-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      color: #FFFFFF;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .wa-name {
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .wa-sub {
+      font-size: 11.5px;
+      color: var(--text-on-dark-muted);
+    }
+
+    .wa-clock {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-graphite-soft);
+      border: 1px solid var(--border-dark);
+      color: var(--text-on-dark);
+    }
+
+    .wa-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .msg-day {
+      align-self: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #54656F;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin: 2px 0 6px;
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 9px 12px 7px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      position: relative;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+      word-wrap: break-word;
+    }
+
+    .msg.client {
+      align-self: flex-end;
+      background: var(--wa-out);
+      border-top-right-radius: 2px;
+      color: #111B21;
+    }
+
+    .msg.assistant {
+      align-self: flex-start;
+      background: var(--wa-in);
+      border-top-left-radius: 2px;
+      color: #111B21;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: #667781;
+    }
+
+    .typing-indicator {
+      align-self: flex-start;
+      background: var(--wa-in);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      display: none;
+    }
+
+    .typing-indicator.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .wa-input-bar {
+      background: #F0F2F5;
+      padding: 10px 12px;
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid #DADDE1;
+    }
+
+    .wa-input {
+      flex: 1;
+      border: 1px solid #D1D5DB;
+      background: #FFFFFF;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .wa-input:focus {
+      border-color: var(--accent-amber);
+    }
+
+    .btn-primary {
+      appearance: none;
+      border: none;
+      background: var(--bg-graphite);
+      color: var(--text-on-dark);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      background: #272B30;
+    }
+
+    .btn-amber {
+      appearance: none;
+      border: none;
+      background: var(--accent-amber);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 11px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-amber:hover {
+      background: var(--accent-amber-hover);
+    }
+
+    .btn-outline {
+      appearance: none;
+      border: 1px solid var(--border-stone);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--bg-graphite);
+      background: var(--bg-stone);
+    }
+
+    /* Module 2: Owner Lead Card */
+    .lead-panel {
+      background: var(--bg-graphite);
+      color: var(--text-on-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .lead-head {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lead-head-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .priority-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(217, 119, 6, 0.2);
+      color: #FBBF24;
+      border: 1px solid rgba(217, 119, 6, 0.45);
+    }
+
+    .priority-badge.ready {
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ADE80;
+      border-color: rgba(34, 197, 94, 0.35);
+    }
+
+    .lead-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .lead-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .lead-field {
+      background: var(--bg-graphite-soft);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+    }
+
+    .lead-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-k {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-on-dark-muted);
+      margin-bottom: 4px;
+    }
+
+    .field-v {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-on-dark);
+    }
+
+    .field-v.amber {
+      color: #FBBF24;
+      font-family: var(--font-mono);
+    }
+
+    .lead-summary-box {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent-amber);
+      padding: 10px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 13px;
+      color: #D1D5DB;
+    }
+
+    .wa-prefill-box {
+      background: #0F1114;
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wa-prefill-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-on-dark-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .wa-prefill-text {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: #E5E7EB;
+      white-space: pre-wrap;
+      line-height: 1.45;
+      background: var(--bg-graphite-soft);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .wa-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .wa-actions .btn-amber {
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .copy-feedback {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #4ADE80;
+      display: none;
+    }
+
+    .copy-feedback.show {
+      display: inline;
+    }
+
+    /* Module 3: Glass Box Pricing & Implementation */
+    .glass-section {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border-stone);
+      background: #EFEDE8;
+    }
+
+    .glass-banner {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .glass-guarantee {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .guarantee-pill {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--ok-green-soft);
+      color: var(--ok-green);
+      border: 1px solid rgba(21, 128, 61, 0.25);
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .plan-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-stone);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .plan-card.selected {
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 0 3px var(--accent-amber-soft), var(--shadow-card);
+    }
+
+    .plan-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .plan-title {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .plan-prices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 14px 0;
+      padding: 12px;
+      background: var(--bg-stone);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+    }
+
+    .price-block {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .price-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .price-amount {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .plan-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .plan-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .plan-list li::before {
+      content: "■";
+      color: var(--accent-amber);
+      font-size: 9px;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+
+    .plan-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-stone);
+      flex-wrap: wrap;
+    }
+
+    .glass-drawer {
+      margin-top: 18px;
+      background: var(--bg-graphite);
+      color: var(--text-on-dark);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      border: 1px solid var(--border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .glass-drawer-info h4 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .glass-drawer-info p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-on-dark-muted);
+    }
+
+    .footer {
+      background: var(--bg-graphite);
+      color: var(--text-on-dark-muted);
+      padding: 20px 0;
+      font-size: 12.5px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .hero-metrics {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 980px) {
+      .workspace-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">DR</div>
+        <div>
+          <div class="brand-title">Duo Reformas · Alicante</div>
+          <div class="brand-sub">www.duoreformas.com · Demo Interactiva 24/7</div>
+        </div>
+      </div>
+      <nav class="topbar-nav" aria-label="Navegación">
+        <a class="nav-pill" href="#simulador">1. Simulador WhatsApp</a>
+        <a class="nav-pill" href="#ficha-dueno">2. Ficha del Dueño</a>
+        <a class="nav-pill" href="#montaje">3. Montaje y Mantenimiento</a>
+        <span class="status-badge"><span class="status-dot"></span> OFFLINE READY</span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-kicker">Propuesta técnica a medida · Alicante</span>
+      <h1>Asistente de Presupuestos y Calificación 24/7 para Duo Reformas</h1>
+      <p class="hero-lead">
+        Atiende al instante cada consulta por WhatsApp —incluso a las 23:00h o en plena obra—, filtra m², zona de Alicante, plazo y rango de presupuesto, y te entrega la ficha lista para cerrar visita.
+      </p>
+      <div class="hero-metrics">
+        <div class="metric-chip">
+          <span class="metric-label">Tiempo de respuesta</span>
+          <span class="metric-value">&lt; 5 seg (24/7)</span>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">Cobertura local</span>
+          <span class="metric-value">Alicante y comarca</span>
+        </div>
+        <div class="metric-chip">
+          <span class="metric-label">Condición de pago</span>
+          <span class="metric-value">Tras aprobar demo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="section" id="simulador">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Módulos 01 &amp; 02 · Prueba en vivo</span>
+        <h2 class="section-title">Simulador de WhatsApp y Ficha en Tiempo Real</h2>
+        <p class="section-desc">
+          Elige uno de los 3 escenarios reales de Alicante o escribe tu propio mensaje como si fueras un cliente. Verás cómo responde el asistente y cómo se rellena tu ficha al instante.
+        </p>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- MÓDULO 1: SIMULADOR WHATSAPP 24/7 -->
+        <article class="card" aria-label="Simulador de Chat WhatsApp 24/7">
+          <div class="card-head">
+            <div class="card-head-title">
+              <span>Módulo 1 · Simulador de Chat WhatsApp 24/7</span>
+            </div>
+            <button type="button" class="btn-outline" id="btnResetChat">Reiniciar chat</button>
+          </div>
+
+          <div class="scenario-bar">
+            <span class="scenario-label">Escenarios clicables (clientes reales en Alicante):</span>
+            <div class="scenario-buttons">
+              <button type="button" class="scenario-btn" data-scenario="integral">Reforma integral 90m2</button>
+              <button type="button" class="scenario-btn" data-scenario="bano_cocina">Reforma baño + cocina</button>
+              <button type="button" class="scenario-btn" data-scenario="nocturno">Consulta fuera de horario 23:00h</button>
+            </div>
+          </div>
+
+          <div class="wa-shell">
+            <div class="wa-header">
+              <div class="wa-contact">
+                <div class="wa-avatar">DR</div>
+                <div>
+                  <div class="wa-name">Duo Reformas · Atención Presupuestos</div>
+                  <div class="wa-sub" id="waStatusText">En línea · Responde en segundos</div>
+                </div>
+              </div>
+              <div class="wa-clock" id="waClock">11:20</div>
+            </div>
+
+            <div class="wa-messages" id="waMessages">
+              <div class="msg-day" id="waDayLabel">HOY · ALICANTE</div>
+              <div class="msg assistant">
+                Hola, soy el asistente de presupuestos de <strong>Duo Reformas</strong> en Alicante. Cuéntame qué quieres reformar, los metros aproximados y la zona, y te orientamos enseguida.
+                <div class="msg-meta"><span>11:20</span></div>
+              </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator">Escribiendo respuesta...</div>
+
+            <form class="wa-input-bar" id="chatForm">
+              <input
+                type="text"
+                class="wa-input"
+                id="chatInput"
+                placeholder="Ej: Quiero reformar un piso de 75m2 en Carolinas para abril..."
+                autocomplete="off"
+              />
+              <button type="submit" class="btn-primary">Enviar</button>
+            </form>
+          </div>
+        </article>
+
+        <!-- MÓDULO 2: LO QUE RECIBE EL DUEÑO -->
+        <aside class="lead-panel" id="ficha-dueno" aria-label="Lo que recibe el dueño">
+          <div class="lead-head">
+            <div>
+              <div class="lead-head-title">Módulo 2 · Lo que recibe el dueño</div>
+              <div style="font-size:12px; color: var(--text-on-dark-muted);">Ficha de Lead Calificado (actualización en vivo)</div>
+            </div>
+            <span class="priority-badge" id="leadPriorityBadge">Esperando datos</span>
+          </div>
+
+          <div class="lead-body">
+            <div class="lead-grid">
+              <div class="lead-field">
+                <div class="field-k">Tipo de reforma</div>
+                <div class="field-v" id="leadTipo">—</div>
+              </div>
+              <div class="lead-field">
+                <div class="field-k">Superficie (m²)</div>
+                <div class="field-v" id="leadM2">—</div>
+              </div>
+              <div class="lead-field">
+                <div class="field-k">Zona (Alicante)</div>
+                <div class="field-v" id="leadZona">—</div>
+              </div>
+              <div class="lead-field">
+                <div class="field-k">Plazo / Urgencia</div>
+                <div class="field-v" id="leadPlazo">—</div>
+              </div>
+              <div class="lead-field full">
+                <div class="field-k">Presupuesto estimado orientativo</div>
+                <div class="field-v amber" id="leadPresupuesto">Pendiente de calificar</div>
+              </div>
+            </div>
+
+            <div class="lead-summary-box" id="leadResumen">
+              Pulsa un escenario o escribe un mensaje en el chat para ver cómo el asistente filtra al cliente y te entrega el resumen listo para decidir visita.
+            </div>
+
+            <div class="wa-prefill-box">
+              <div class="wa-prefill-label">
+                <span>Mensaje WhatsApp prellenado hacia el cliente</span>
+                <span class="copy-feedback" id="copyFeedback">Copiado al portapapeles</span>
+              </div>
+              <pre class="wa-prefill-text" id="waPrefillPreview">Hola, te escribo de Duo Reformas. Hemos revisado los datos de tu consulta para coordinar una visita técnica sin compromiso en Alicante. ¿Qué día te viene mejor?</pre>
+              <div class="wa-actions">
+                <button type="button" class="btn-amber" id="btnGenerateWa">Generar WhatsApp al cliente</button>
+                <button type="button" class="btn-outline" id="btnOpenWa" style="background:transparent; color:#F6F5F2; border-color:var(--border-dark);">Abrir enlace wa.me</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- MÓDULO 3: MONTAJE Y MANTENIMIENTO (CAJA DE CRISTAL) -->
+  <section class="glass-section" id="montaje">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Módulo 3 · Transparencia Caja de Cristal</span>
+        <h2 class="section-title">Montaje y Mantenimiento</h2>
+        <p class="section-desc">
+          Sin letra pequeña ni permanencias. Precios orientativos en EUR según el alcance que necesite Duo Reformas.
+        </p>
+      </div>
+
+      <div class="glass-banner">
+        <div class="glass-guarantee">
+          <span class="guarantee-pill">GARANTÍA CERO RIESGO</span>
+          <span>Pago tras aprobar la demo funcionando · Sin permanencia (baja libre cuando quieras)</span>
+        </div>
+        <span class="mono" style="font-size:12px; color: var(--text-muted);">IVA no incluido · Rangos orientativos</span>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="plan-card selected" data-plan="1">
+          <div>
+            <div class="plan-kicker">Opción 1 · Esencial</div>
+            <h3 class="plan-title">Asistente de Calificación WhatsApp + Seguimiento</h3>
+            <div class="plan-prices">
+              <div class="price-block">
+                <div class="price-label">Montaje inicial</div>
+                <div class="price-amount">Desde 290 EUR</div>
+              </div>
+              <div class="price-block">
+                <div class="price-label">Mantenimiento</div>
+                <div class="price-amount">79 EUR / mes</div>
+              </div>
+            </div>
+            <ul class="plan-list">
+              <li>Atención inmediata 24/7 en WhatsApp con tono cercano de obra/estudio en Alicante.</li>
+              <li>Filtro automático de tipo de reforma, m², barrio/municipio, plazo y rango orientativo.</li>
+              <li>Envío al dueño de la Ficha de Lead Calificado lista para llamar o visitar.</li>
+              <li>Recordatorio de seguimiento automático si el cliente deja la conversación a medias.</li>
+            </ul>
+          </div>
+          <div class="plan-footer">
+            <span class="mono" style="font-size:12px; color:var(--text-muted);">Pago tras aprobar demo · Sin permanencia</span>
+            <button type="button" class="btn-primary select-plan-btn" data-plan="1">Seleccionar Opción 1</button>
+          </div>
+        </article>
+
+        <article class="plan-card" data-plan="2">
+          <div>
+            <div class="plan-kicker">Opción 2 · Integral + Web</div>
+            <h3 class="plan-title">Sistema Completo + Optimización Web robots/sitemap/OpenGraph</h3>
+            <div class="plan-prices">
+              <div class="price-block">
+                <div class="price-label">Montaje inicial</div>
+                <div class="price-amount">Desde 490 EUR</div>
+              </div>
+              <div class="price-block">
+                <div class="price-label">Mantenimiento</div>
+                <div class="price-amount">119 EUR / mes</div>
+              </div>
+            </div>
+            <ul class="plan-list">
+              <li>Todo lo incluido en la Opción 1 (Asistente WhatsApp 24/7 + Ficha + Seguimiento).</li>
+              <li>Integración directa desde www.duoreformas.com hacia el flujo de calificación.</li>
+              <li>Optimización técnica web: <code>robots.txt</code>, <code>sitemap.xml</code> y etiquetas <code>OpenGraph</code> limpias para Google y WhatsApp.</li>
+              <li>Ajustes mensuales de precios orientativos por m² y zonas prioritarias de Alicante.</li>
+            </ul>
+          </div>
+          <div class="plan-footer">
+            <span class="mono" style="font-size:12px; color:var(--text-muted);">Pago tras aprobar demo · Sin permanencia</span>
+            <button type="button" class="btn-outline select-plan-btn" data-plan="2">Seleccionar Opción 2</button>
+          </div>
+        </article>
+      </div>
+
+      <div class="glass-drawer" id="planDrawer">
+        <div class="glass-drawer-info">
+          <h4 id="drawerTitle">Selección actual: Opción 1 · Asistente de Calificación WhatsApp + Seguimiento</h4>
+          <p id="drawerDesc">Inversión orientativa: Desde 290 EUR montaje / 79 EUR mes mantenimiento. Se abona únicamente tras validar la demo funcionando en tu propio flujo, sin permanencia.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="btn-amber" id="btnCopyPlanWa">Copiar resumen para WhatsApp</button>
+          <a class="btn-outline" id="btnWaDirectPlan" href="https://wa.me/?text=Hola%20Carlos%2C%20he%20visto%20la%20demo%20de%20Duo%20Reformas%20y%20me%20interesa%20ver%20c%C3%B3mo%20adaptarla%20a%20nuestro%20WhatsApp." target="_blank" rel="noopener noreferrer" style="background:transparent; color:#F6F5F2; border-color:var(--border-dark); text-decoration:none; display:inline-flex; align-items:center;">Abrir en WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px; padding:18px 20px;">
+        <div class="plan-kicker" style="margin-bottom:6px;">Guía práctica · ¿Qué implica mantener un chatbot en producción?</div>
+        <h3 style="margin:0 0 10px; font-size:17px;">4 puntos clave de mantenimiento mensual (sin tecnicismos)</h3>
+        <ul class="plan-list">
+          <li><strong>Actualización de tarifas y calendario:</strong> Cuando suben materiales, cambia el precio orientativo por m² o tienes la agenda llena un mes, se ajustan las horquillas en minutos.</li>
+          <li><strong>Ajuste con conversaciones reales:</strong> Revisión semanal de preguntas raras de clientes (ej. licencias en Alicante, comunidades de vecinos, plazos de obra) para afinar respuestas y evitar errores.</li>
+          <li><strong>Escalado inmediato a humano:</strong> El bot nunca inventa presupuestos cerrados ni discute incidencias; ante cualquier caso delicado o técnico te pasa el aviso al instante.</li>
+          <li><strong>Salud técnica y costes claros:</strong> Supervisión de la conexión con WhatsApp Business y del consumo de API de IA (en volumen típico de reformas suele rondar solo unos pocos euros/mes, transparente y bajo tu control).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Demo interactiva de ejemplo preparada por <strong>Carlos Velásquez</strong> para <strong>Duo Reformas (Alicante)</strong> · www.duoreformas.com</span>
+      <span class="mono">HTML autocontenido · Sin compromiso</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const waMessages = document.getElementById('waMessages');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const typingIndicator = document.getElementById('typingIndicator');
+      const waClock = document.getElementById('waClock');
+      const waStatusText = document.getElementById('waStatusText');
+      const waDayLabel = document.getElementById('waDayLabel');
+      const btnResetChat = document.getElementById('btnResetChat');
+
+      // Lead panel elements
+      const leadPriorityBadge = document.getElementById('leadPriorityBadge');
+      const leadTipo = document.getElementById('leadTipo');
+      const leadM2 = document.getElementById('leadM2');
+      const leadZona = document.getElementById('leadZona');
+      const leadPlazo = document.getElementById('leadPlazo');
+      const leadPresupuesto = document.getElementById('leadPresupuesto');
+      const leadResumen = document.getElementById('leadResumen');
+      const waPrefillPreview = document.getElementById('waPrefillPreview');
+      const btnGenerateWa = document.getElementById('btnGenerateWa');
+      const btnOpenWa = document.getElementById('btnOpenWa');
+      const copyFeedback = document.getElementById('copyFeedback');
+
+      const scenarioButtons = document.querySelectorAll('.scenario-btn');
+
+      // State
+      const defaultLead = {
+        tipo: '—',
+        m2: '—',
+        zona: '—',
+        plazo: '—',
+        presupuesto: 'Pendiente de calificar',
+        prioridad: 'Esperando datos',
+        ready: false,
+        resumen: 'Pulsa un escenario o escribe un mensaje en el chat para ver cómo el asistente filtra al cliente y te entrega el resumen listo para decidir visita.'
+      };
+
+      let currentLead = { ...defaultLead };
+      let activeTimers = [];
+
+      function clearTimers() {
+        activeTimers.forEach(t => clearTimeout(t));
+        activeTimers = [];
+      }
+
+      function scrollToBottom() {
+        waMessages.scrollTop = waMessages.scrollHeight;
+      }
+
+      function appendMessage(role, htmlText, timeStr) {
+        const div = document.createElement('div');
+        div.className = 'msg ' + role;
+        div.innerHTML = htmlText + '<div class="msg-meta"><span>' + timeStr + '</span></div>';
+        waMessages.appendChild(div);
+        scrollToBottom();
+      }
+
+      function buildClientReplyText(lead) {
+        const obra = lead.tipo && lead.tipo !== '—' ? lead.tipo.toLowerCase() : 'tu reforma';
+        const zona = lead.zona && lead.zona !== '—' ? ' en ' + lead.zona : ' en Alicante';
+        const metros = lead.m2 && lead.m2 !== '—' ? ' (' + lead.m2 + ')' : '';
+        const rango = lead.presupuesto && lead.presupuesto !== 'Pendiente de calificar'
+          ? ' Con los datos que nos pasaste, manejamos una horquilla orientativa de ' + lead.presupuesto + ' a confirmar tras medir.'
+          : '';
+        return 'Hola, te escribo directamente desde Duo Reformas. He revisado tu consulta para ' + obra + metros + zona + '.' + rango + ' ¿Te viene bien que pasemos a tomar medidas esta semana y darte presupuesto cerrado?';
+      }
+
+      function renderLeadPanel() {
+        leadTipo.textContent = currentLead.tipo;
+        leadM2.textContent = currentLead.m2;
+        leadZona.textContent = currentLead.zona;
+        leadPlazo.textContent = currentLead.plazo;
+        leadPresupuesto.textContent = currentLead.presupuesto;
+        leadResumen.textContent = currentLead.resumen;
+
+        leadPriorityBadge.textContent = currentLead.prioridad;
+        if (currentLead.ready) {
+          leadPriorityBadge.classList.add('ready');
+        } else {
+          leadPriorityBadge.classList.remove('ready');
+        }
+
+        waPrefillPreview.textContent = buildClientReplyText(currentLead);
+      }
+
+      function resetChat() {
+        clearTimers();
+        typingIndicator.classList.remove('visible');
+        scenarioButtons.forEach(b => b.classList.remove('active'));
+        waClock.textContent = '11:20';
+        waDayLabel.textContent = 'HOY · ALICANTE';
+        waStatusText.textContent = 'En línea · Responde en segundos';
+        waMessages.innerHTML = '';
+        waMessages.appendChild(waDayLabel);
+        appendMessage(
+          'assistant',
+          'Hola, soy el asistente de presupuestos de <strong>Duo Reformas</strong> en Alicante. Cuéntame qué quieres reformar, los metros aproximados y la zona, y te orientamos enseguida.',
+          '11:20'
+        );
+        currentLead = { ...defaultLead };
+        renderLeadPanel();
+      }
+
+      const SCENARIOS = {
+        integral: {
+          clock: '11:24',
+          day: 'HOY · ALICANTE',
+          status: 'En línea · Responde en segundos',
+          steps: [
+            {
+              delay: 150,
+              role: 'client',
+              time: '11:24',
+              text: 'Hola, acabo de comprar un piso de unos 90m2 en el Ensanche-Diputación y quiero hacer reforma integral.'
+            },
+            {
+              delay: 850,
+              role: 'assistant',
+              time: '11:24',
+              text: 'Enhorabuena por el piso, en el Ensanche trabajamos mucho. Para darte una orientación realista: ¿quieres cambiar también distribución y ventanas, o mantener tabiques? ¿Y para cuándo te gustaría entrar a vivir?',
+              leadPatch: {
+                tipo: 'Reforma integral vivienda',
+                m2: '90 m²',
+                zona: 'Ensanche-Diputación (Alicante)',
+                plazo: 'Por confirmar',
+                presupuesto: '45.000 € - 62.000 € (orientativo)',
+                prioridad: 'Calificando (75%)',
+                ready: false,
+                resumen: 'Cliente con piso recién comprado de 90 m² en Ensanche-Diputación. Preguntando alcance de tabiquería/ventanas y fecha objetivo.'
+              }
+            },
+            {
+              delay: 1900,
+              role: 'client',
+              time: '11:25',
+              text: 'Queremos tirar el tabique de cocina al salón, renovar baño y aseo, suelo y pintura. La idea es empezar en mayo.'
+            },
+            {
+              delay: 2800,
+              role: 'assistant',
+              time: '11:25',
+              text: 'Perfecto, con cocina abierta al salón, baño + aseo y suelo en 90 m², una reforma integral de calidades medias-altas en Alicante suele moverse entre <strong>48.000 € y 58.000 €</strong>. Si te encaja la horquilla, le paso ya tu ficha al encargado para agendar medición esta semana en el Ensanche.',
+              leadPatch: {
+                tipo: 'Integral (cocina abierta + 2 baños + suelo)',
+                m2: '90 m²',
+                zona: 'Ensanche-Diputación (Alicante)',
+                plazo: 'Inicio en mayo',
+                presupuesto: '48.000 € - 58.000 €',
+                prioridad: 'LEAD CALIENTE · LISTO VISITA',
+                ready: true,
+                resumen: 'Piso recién comprado en Ensanche-Diputación (90 m²). Quiere abrir cocina al salón, 2 baños, suelo y pintura. Inicio mayo. Encaja en horquilla 48k-58k €.'
+              }
+            }
+          ]
+        },
+        bano_cocina: {
+          clock: '16:42',
+          day: 'HOY · ALICANTE',
+          status: 'En línea · Responde en segundos',
+          steps: [
+            {
+              delay: 150,
+              role: 'client',
+              time: '16:42',
+              text: 'Buenas tardes, necesito reformar un baño completo y la cocina de un apartamento en Playa de San Juan.'
+            },
+            {
+              delay: 850,
+              role: 'assistant',
+              time: '16:42',
+              text: 'Buenas tardes. En Playa de San Juan hacemos muchas reformas de baño y cocina. ¿El baño sería cambiar bañera por plato de ducha y fontanería nueva? Si me dices metros aproximados de cocina y para cuándo lo quieres, te digo rango.',
+              leadPatch: {
+                tipo: 'Baño completo + Cocina',
+                m2: 'Apartamento (por concretar)',
+                zona: 'Playa de San Juan (Alicante)',
+                plazo: 'Por confirmar',
+                presupuesto: '11.500 € - 16.500 € (orientativo)',
+                prioridad: 'Calificando (70%)',
+                ready: false,
+                resumen: 'Propietario en Playa de San Juan interesado en reforma de baño completo + cocina. Pendiente de confirmar ducha/fontanería y fecha.'
+              }
+            },
+            {
+              delay: 1900,
+              role: 'client',
+              time: '16:43',
+              text: 'Sí, quitar bañera por ducha, fontanería nueva y muebles de cocina en unos 10m2. Nos corre prisa antes del verano.'
+            },
+            {
+              delay: 2800,
+              role: 'assistant',
+              time: '16:43',
+              text: 'Genial, así nos organizamos con tiempo para llegar antes del verano. Baño completo con cambio a ducha y fontanería + cocina de ~10 m² suele estar entre <strong>12.500 € y 15.800 €</strong> según mobiliario y revestimientos. Le dejo tu ficha al jefe de obra para ver disponibilidad de visita.',
+              leadPatch: {
+                tipo: 'Baño (ducha + fontanería) + Cocina 10m²',
+                m2: 'Baño ~5 m² + Cocina ~10 m²',
+                zona: 'Playa de San Juan (Alicante)',
+                plazo: 'Urgente (antes de verano)',
+                presupuesto: '12.500 € - 15.800 €',
+                prioridad: 'LEAD CALIENTE · PRIORIDAD ALTA',
+                ready: true,
+                resumen: 'Apartamento en Playa de San Juan. Cambio bañera por ducha + fontanería + cocina 10 m². Quiere terminar antes de verano. Horquilla 12.5k-15.8k €.'
+              }
+            }
+          ]
+        },
+        nocturno: {
+          clock: '23:14',
+          day: 'HOY 23:14 · FUERA DE HORARIO',
+          status: 'Asistente 24/7 activo',
+          steps: [
+            {
+              delay: 150,
+              role: 'client',
+              time: '23:14',
+              text: 'Hola, perdón por la hora. Busco presupuesto para alisar paredes, pintar y poner tarima en un piso de 75m2 en Carolinas.'
+            },
+            {
+              delay: 900,
+              role: 'assistant',
+              time: '23:14',
+              text: 'No te preocupes por la hora, este canal funciona 24/7 para que no tengas que esperar a mañana. En 75 m² en Carolinas, alisar gotelé + pintar + tarima suele moverse entre <strong>5.800 € y 7.900 €</strong> según estado de las paredes. ¿El piso estará vacío cuando empecemos y en qué mes te gustaría hacerlo?',
+              leadPatch: {
+                tipo: 'Alisado + Pintura + Tarima',
+                m2: '75 m²',
+                zona: 'Carolinas (Alicante)',
+                plazo: 'Por confirmar',
+                presupuesto: '5.800 € - 7.900 € (orientativo)',
+                prioridad: 'Atendido 23:14h · En curso',
+                ready: false,
+                resumen: 'Consulta nocturna (23:14h). Piso 75 m² en Carolinas para quitar gotelé, pintar y tarima. Se respondió al instante sin perder el lead.'
+              }
+            },
+            {
+              delay: 1950,
+              role: 'client',
+              time: '23:15',
+              text: 'Sí, estará vacío. Queremos hacerlo dentro de un mes.'
+            },
+            {
+              delay: 2850,
+              role: 'assistant',
+              time: '23:15',
+              text: 'Anotado: piso vacío de 75 m² en Carolinas para dentro de un mes, lo que agiliza mucho los plazos de obra. Mañana a primera hora el responsable de Duo Reformas tendrá tu ficha preparada y te escribirá para concretar visita.',
+              leadPatch: {
+                tipo: 'Alisado + Pintura + Tarima (piso vacío)',
+                m2: '75 m²',
+                zona: 'Carolinas (Alicante)',
+                plazo: 'En 1 mes',
+                presupuesto: '5.800 € - 7.900 €',
+                prioridad: 'LISTO PARA MAÑANA 09:00H',
+                ready: true,
+                resumen: 'Lead captado a las 23:14h sin intervención humana. Piso vacío 75 m² en Carolinas, alisar + pintar + tarima para dentro de 1 mes.'
+              }
+            }
+          ]
+        }
+      };
+
+      function runScenario(key) {
+        const sc = SCENARIOS[key];
+        if (!sc) return;
+        resetChat();
+        scenarioButtons.forEach(b => {
+          if (b.dataset.scenario === key) b.classList.add('active');
+        });
+        waClock.textContent = sc.clock;
+        waDayLabel.textContent = sc.day;
+        waStatusText.textContent = sc.status;
+        waMessages.innerHTML = '';
+        waMessages.appendChild(waDayLabel);
+
+        sc.steps.forEach((step) => {
+          const t1 = setTimeout(() => {
+            if (step.role === 'assistant') {
+              typingIndicator.classList.add('visible');
+              const t2 = setTimeout(() => {
+                typingIndicator.classList.remove('visible');
+                appendMessage('assistant', step.text, step.time);
+                if (step.leadPatch) {
+                  currentLead = { ...currentLead, ...step.leadPatch };
+                  renderLeadPanel();
+                }
+              }, 350);
+              activeTimers.push(t2);
+            } else {
+              appendMessage('client', step.text, step.time);
+            }
+          }, step.delay);
+          activeTimers.push(t1);
+        });
+      }
+
+      scenarioButtons.forEach(btn => {
+        btn.addEventListener('click', () => runScenario(btn.dataset.scenario));
+      });
+
+      btnResetChat.addEventListener('click', resetChat);
+
+      // Custom Natural Language Parser for Alicante Renovation Queries
+      function extractFromText(text) {
+        const lower = text.toLowerCase();
+
+        // 1. m2 detection
+        const m2Match = lower.match(/(\d{2,3})\s*(m2|m²|metros)/);
+        if (m2Match) {
+          currentLead.m2 = m2Match[1] + ' m²';
+        }
+
+        // 2. Alicante zones detection
+        const zones = [
+          { re: /ensanche|diputaci[oó]n/, label: 'Ensanche-Diputación (Alicante)' },
+          { re: /san juan|playa/, label: 'Playa de San Juan (Alicante)' },
+          { re: /cabo(\s+de\s+las\s+huertas)?/, label: 'Cabo de las Huertas (Alicante)' },
+          { re: /carolinas/, label: 'Carolinas (Alicante)' },
+          { re: /benal[uú]a/, label: 'Benalúa (Alicante)' },
+          { re: /bab[eé]l|alipark/, label: 'Babel / Alipark (Alicante)' },
+          { re: /centro|luceros|alfonso/, label: 'Centro (Alicante)' },
+          { re: /campello/, label: 'El Campello (Alicante)' },
+          { re: /san vicente/, label: 'San Vicente del Raspeig' },
+          { re: /mutxamel|muchamiel/, label: 'Mutxamel (Alicante)' },
+          { re: /gran alacant|santa pola/, label: 'Gran Alacant / Santa Pola' },
+          { re: /alicante/, label: 'Alicante capital' }
+        ];
+        for (const z of zones) {
+          if (z.re.test(lower)) {
+            currentLead.zona = z.label;
+            break;
+          }
+        }
+
+        // 3. Work type & budget estimation
+        const hasIntegral = /integral|completo|entero|toda la casa|todo el piso/.test(lower);
+        const hasBano = /ba[nñ]o|aseo|ducha|ba[nñ]era/.test(lower);
+        const hasCocina = /cocina/.test(lower);
+        const hasSuelo = /suelo|tarima|parquet|porcel[aá]nico/.test(lower);
+        const hasPintura = /pintar|pintura|alisar|gotel[eé]/.test(lower);
+
+        const m2Num = m2Match ? parseInt(m2Match[1], 10) : null;
+
+        if (hasIntegral) {
+          currentLead.tipo = 'Reforma integral';
+          const est = m2Num ? m2Num : 85;
+          const min = Math.round((est * 520) / 500) * 500;
+          const max = Math.round((est * 680) / 500) * 500;
+          currentLead.presupuesto = min.toLocaleString('es-ES') + ' € - ' + max.toLocaleString('es-ES') + ' €';
+        } else if (hasBano && hasCocina) {
+          currentLead.tipo = 'Reforma baño + cocina';
+          currentLead.presupuesto = '11.500 € - 16.500 €';
+        } else if (hasBano) {
+          currentLead.tipo = 'Reforma de baño';
+          currentLead.presupuesto = '4.200 € - 6.800 €';
+        } else if (hasCocina) {
+          currentLead.tipo = 'Reforma de cocina';
+          currentLead.presupuesto = '6.500 € - 10.500 €';
+        } else if (hasSuelo || hasPintura) {
+          const parts = [];
+          if (hasPintura) parts.push('Pintura/alisado');
+          if (hasSuelo) parts.push('Suelo/tarima');
+          currentLead.tipo = parts.join(' + ');
+          const est = m2Num ? m2Num : 70;
+          const min = Math.round((est * 65) / 100) * 100;
+          const max = Math.round((est * 95) / 100) * 100;
+          currentLead.presupuesto = min.toLocaleString('es-ES') + ' € - ' + max.toLocaleString('es-ES') + ' €';
+        }
+
+        // 4. Timeframe detection
+        const plazoMatch = lower.match(/(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|verano|cuanto antes|urgente|mes que viene|semana|prisa)/);
+        if (plazoMatch) {
+          const raw = plazoMatch[1];
+          currentLead.plazo = raw.charAt(0).toUpperCase() + raw.slice(1);
+        }
+
+        // Check qualification completeness
+        const missing = [];
+        if (currentLead.tipo === '—') missing.push('qué tipo de reforma buscas (integral, baño, cocina, pintura...)');
+        if (currentLead.m2 === '—' && !hasBano && !hasCocina) missing.push('los metros aproximados');
+        if (currentLead.zona === '—') missing.push('en qué zona o barrio de Alicante está la vivienda');
+        if (currentLead.plazo === '—') missing.push('para cuándo te gustaría empezar');
+
+        if (missing.length === 0) {
+          currentLead.prioridad = 'LEAD CALIENTE · LISTO VISITA';
+          currentLead.ready = true;
+          currentLead.resumen =
+            'Consulta calificada por asistente: ' + currentLead.tipo +
+            (currentLead.m2 !== '—' ? ' (' + currentLead.m2 + ')' : '') +
+            ' en ' + currentLead.zona + '. Plazo: ' + currentLead.plazo +
+            '. Horquilla estimada: ' + currentLead.presupuesto + '.';
+          return 'Perfecto, ya tengo todo claro. Para <strong>' + currentLead.tipo.toLowerCase() + '</strong> en <strong>' + currentLead.zona + '</strong> con plazo <strong>' + currentLead.plazo + '</strong>, manejamos una horquilla orientativa de <strong>' + currentLead.presupuesto + '</strong>. Le paso tu ficha al responsable de Duo Reformas para concretar medición sin compromiso.';
+        }
+
+        currentLead.prioridad = 'Calificando en curso';
+        currentLead.ready = false;
+        currentLead.resumen = 'Conversación abierta con el cliente. Faltan por confirmar: ' + missing.join(', ') + '.';
+
+        if (missing.length === 1) {
+          return 'Genial, tomo nota. Solo me falta confirmar un detalle para pasarte una orientación más ajustada: ¿' + missing[0] + '?';
+        }
+        return 'Gracias por escribirnos. Para darte una orientación real de Duo Reformas sin hacerte perder el tiempo, ¿me podrías confirmar ' + missing.slice(0, 2).join(' y ') + '?';
+      }
+
+      chatForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = chatInput.value.trim();
+        if (!text) return;
+
+        scenarioButtons.forEach(b => b.classList.remove('active'));
+        const now = new Date();
+        const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        waClock.textContent = hhmm;
+
+        appendMessage('client', text.replace(/</g, '&lt;'), hhmm);
+        chatInput.value = '';
+
+        typingIndicator.classList.add('visible');
+        const t = setTimeout(() => {
+          typingIndicator.classList.remove('visible');
+          const reply = extractFromText(text);
+          appendMessage('assistant', reply, hhmm);
+          renderLeadPanel();
+        }, 550);
+        activeTimers.push(t);
+      });
+
+      // Module 2 Buttons: Generate / Copy / Open WhatsApp
+      function copyText(str) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(str).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = str;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+        copyFeedback.classList.add('show');
+        setTimeout(() => copyFeedback.classList.remove('show'), 2200);
+      }
+
+      btnGenerateWa.addEventListener('click', () => {
+        const msg = buildClientReplyText(currentLead);
+        waPrefillPreview.textContent = msg;
+        copyText(msg);
+      });
+
+      btnOpenWa.addEventListener('click', () => {
+        const msg = buildClientReplyText(currentLead);
+        const url = 'https://wa.me/?text=' + encodeURIComponent(msg);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      // Module 3: Plan Selection (Caja de Cristal)
+      const planCards = document.querySelectorAll('.plan-card');
+      const selectPlanBtns = document.querySelectorAll('.select-plan-btn');
+      const drawerTitle = document.getElementById('drawerTitle');
+      const drawerDesc = document.getElementById('drawerDesc');
+      const btnCopyPlanWa = document.getElementById('btnCopyPlanWa');
+
+      const PLANS = {
+        '1': {
+          title: 'Selección actual: Opción 1 · Asistente de Calificación WhatsApp + Seguimiento',
+          desc: 'Inversión orientativa: Desde 290 EUR montaje / 79 EUR mes mantenimiento. Pago tras aprobar la demo funcionando, sin permanencia.',
+          waText: 'Hola, hemos visto la demo de Duo Reformas y nos interesa la Opción 1 (Asistente de Calificación WhatsApp + Seguimiento, desde 290 EUR montaje / 79 EUR mes mantenimiento, pago tras aprobar demo y sin permanencia).'
+        },
+        '2': {
+          title: 'Selección actual: Opción 2 · Sistema Completo + Optimización Web robots/sitemap/OpenGraph',
+          desc: 'Inversión orientativa: Desde 490 EUR montaje / 119 EUR mes mantenimiento. Pago tras aprobar la demo funcionando, sin permanencia.',
+          waText: 'Hola, hemos visto la demo de Duo Reformas y nos interesa la Opción 2 (Sistema Completo + Optimización Web robots/sitemap/OpenGraph, desde 490 EUR montaje / 119 EUR mes mantenimiento, pago tras aprobar demo y sin permanencia).'
+        }
+      };
+
+      let selectedPlan = '1';
+
+      function selectPlan(planId) {
+        selectedPlan = planId;
+        planCards.forEach(card => {
+          card.classList.toggle('selected', card.dataset.plan === planId);
+        });
+        selectPlanBtns.forEach(btn => {
+          if (btn.dataset.plan === planId) {
+            btn.className = 'btn-primary select-plan-btn';
+            btn.textContent = 'Opción ' + planId + ' seleccionada';
+          } else {
+            btn.className = 'btn-outline select-plan-btn';
+            btn.textContent = 'Seleccionar Opción ' + btn.dataset.plan;
+          }
+        });
+        drawerTitle.textContent = PLANS[planId].title;
+        drawerDesc.textContent = PLANS[planId].desc;
+        const btnWaDirectPlan = document.getElementById('btnWaDirectPlan');
+        if (btnWaDirectPlan) {
+          btnWaDirectPlan.href = 'https://wa.me/?text=' + encodeURIComponent(PLANS[planId].waText);
+        }
+      }
+
+      selectPlanBtns.forEach(btn => {
+        btn.addEventListener('click', () => selectPlan(btn.dataset.plan));
+      });
+
+      btnCopyPlanWa.addEventListener('click', () => {
+        copyText(PLANS[selectedPlan].waText);
+        const orig = btnCopyPlanWa.textContent;
+        btnCopyPlanWa.textContent = 'Resumen copiado';
+        setTimeout(() => { btnCopyPlanWa.textContent = orig; }, 1800);
+      });
+
+      // Initialize
+      renderLeadPanel();
+      selectPlan('1');
+    })();
+  </script>
+</body>
+</html>
